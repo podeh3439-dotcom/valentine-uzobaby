@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Valentine's Day Uzobaby ❤️</title>
+
+    <style>
+        body {
+            background-color: black;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        #envelopeScreen {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .envelope {
+            font-size: 120px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+
+        #typing {
+            font-size: 40px;
+            margin-top: 120px;
+            color: pink;
+        }
+
+        .container {
+            background-color: #ffb6c1;
+            color: black;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            opacity: 0;
+            transition: opacity 2s ease;
+            text-align: left;
+        }
+
+        button {
+            background-color: black;
+            color: pink;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            color: pink;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: pink;
+            color: black;
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            text-align: left;
+        }
+
+        #finalMessage {
+            opacity: 0;
+            color: pink;
+            font-size: 22px;
+            margin-top: 20px;
+            transition: opacity 2s ease;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Envelope -->
+<div id="envelopeScreen">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p>Click to open your Valentine letter</p>
+</div>
+
+<h1 id="typing"></h1>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="mainContent">
+
+    <p>Hi Uzobabyyyy</p>
+
+    <p>I hope this is a good surprise😭 all my practice with html led to this. Honestly, I had no idea what to do, this grand idea (yes, it’s grand🧍🏽‍♀️) was birthed a few minutes before February 14th😂</p>
+
+    <p>Anywayyyyy, let’s get to it. I hope this makes you smile and I hope you know how much I love you🧍🏽‍♀️💕</p>
+
+    <h3>Reasons I love you</h3>
+
+    <ul>
+        <li>Your humility (this is sarcasm btw😭) you’re the farthest from humble and yk it, but I love that about you! Your confidence is soo infectious.</li>
+        <li>You push me to have a better walk with God; remember when we used to argue about this allot?😭 sooo much has changed since then. I learnt from all that and applied what we spoke about as well.</li>
+        <li>You’re the sweetest person everr</li>
+        <li>You’re so thoughtful</li>
+        <li>You’re a great listener, regardless of how long vn’s are, you’d listen to it and still respond to everything I spoke about</li>
+        <li>You ground me in the best way’s possible</li>
+        <li>I love how expressive you’ve become; remember when tough conversations would make you shut down and change topics? But look at you noww</li>
+    </ul>
+
+    <p>In conclusion, I’m so proud of you❤️</p>
+
+    <p>Last thing I’ll say is, I hope you’re always reminded of how much God loves you. I might love you allott but God loves you allot more! Never forget that. Jeremiah 31:3</p>
+
+    <button onclick="showPopup()">Extra Reasons I Love You ❤️</button>
+
+    <p id="finalMessage">
+        Thank you for being my safe place, Uzobaby. I hope you always know how much I love and care about you.
+    </p>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="lovePopup">
+    <h3>one last thing....</h3>
+    <p>
+        
+        Like you always say, you bad! And I totally agree.<br><br>
+        
+    </p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+let text = "For Victor... ❤️";
+let i = 0;
+
+function openLetter() {
+    document.getElementById("envelopeScreen").style.display = "none";
+    document.getElementById("music").play();
+    typeWriter();
+}
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+    } else {
+        setTimeout(() => {
+            document.getElementById("mainContent").style.opacity = "1";
+        }, 800);
+    }
+}
+
+function showPopup() {
+    document.getElementById("lovePopup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("lovePopup").style.display = "none";
+    setTimeout(() => {
+        document.getElementById("finalMessage").style.opacity = "1";
+    }, 500);
+}
+
+setInterval(function() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
